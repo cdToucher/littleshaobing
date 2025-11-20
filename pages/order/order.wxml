@@ -1,0 +1,46 @@
+<!-- pages/order/order.wxml -->
+<view class="container">
+  <view class="order-section">
+    <view class="section-title">我的预约</view>
+    <view wx:if="{{orders.length === 0}}" class="empty-orders">
+      <text>暂无预约订单</text>
+    </view>
+    <view class="order-list" wx:else>
+      <view class="order-item" wx:for="{{orders}}" wx:key="id">
+        <view class="order-header">
+          <text class="vendor-name">{{item.vendorName}}</text>
+          <text class="order-status {{item.status === 'pending' ? 'status-pending' : item.status === 'confirmed' ? 'status-confirmed' : 'status-completed'}}">
+            {{item.status === 'pending' ? '待确认' : item.status === 'confirmed' ? '已确认' : '已完成'}}
+          </text>
+        </view>
+        <view class="order-details">
+          <view class="order-info">
+            <text class="label">商品：</text>
+            <text>{{item.productName}}</text>
+          </view>
+          <view class="order-info">
+            <text class="label">数量：</text>
+            <text>{{item.quantity}}</text>
+          </view>
+          <view class="order-info">
+            <text class="label">备注：</text>
+            <text>{{item.remarks || '无'}}</text>
+          </view>
+          <view class="order-info">
+            <text class="label">预约时间：</text>
+            <text>{{item.createTime}}</text>
+          </view>
+        </view>
+        <view class="order-actions">
+          <button class="btn-location" bindtap="showLocation" data-location="{{item.location}}" data-vendor="{{item.vendorName}}">查看位置</button>
+          <button class="btn-contact" bindtap="contactVendor" data-phone="{{item.vendorPhone}}">联系摊贩</button>
+          <button class="btn-share" bindtap="shareOrder" data-id="{{item.id}}">分享</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="create-order-section">
+    <button class="btn-create-order" bindtap="createOrder">+ 创建新预约</button>
+  </view>
+</view>

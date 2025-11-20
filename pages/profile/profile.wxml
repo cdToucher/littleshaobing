@@ -1,0 +1,51 @@
+<!-- pages/profile/profile.wxml -->
+<view class="container">
+  <!-- 用户信息区域 -->
+  <view class="user-info-section">
+    <view class="user-avatar">
+      <image src="{{userInfo.avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+    </view>
+    <view class="user-details">
+      <text class="user-name">{{userInfo.nickName || '未登录用户'}}</text>
+      <text class="user-sign">便民服务，触手可及</text>
+    </view>
+    <view class="login-btn" wx:if="{{!userInfo}}">
+      <button bindtap="login" class="btn-login">点击登录</button>
+    </view>
+  </view>
+
+  <!-- 功能列表 -->
+  <view class="function-list">
+    <view class="function-item" bindtap="goToMyOrders">
+      <text class="function-icon">📋</text>
+      <text class="function-name">我的预约</text>
+      <text class="function-arrow">></text>
+    </view>
+    <view class="function-item" bindtap="goToFavorites">
+      <text class="function-icon">❤️</text>
+      <text class="function-name">我的收藏</text>
+      <text class="function-arrow">></text>
+    </view>
+    <view class="function-item" bindtap="goToHelp">
+      <text class="function-icon">❓</text>
+      <text class="function-name">帮助中心</text>
+      <text class="function-arrow">></text>
+    </view>
+    <view class="function-item" bindtap="goToFeedback">
+      <text class="function-icon">💬</text>
+      <text class="function-name">意见反馈</text>
+      <text class="function-arrow">></text>
+    </view>
+  </view>
+
+  <!-- 服务说明 -->
+  <view class="service-info">
+    <view class="info-title">服务说明</view>
+    <view class="info-content">
+      <text>1. 本小程序为社区摊贩预约服务</text>
+      <text>2. 用户可提前预约商品，到店支付</text>
+      <text>3. 摊贩位置实时更新，方便查找</text>
+      <text>4. 支持微信群分享订单信息</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,56 @@
+<!-- pages/share/share.wxml -->
+<view class="container">
+  <view class="share-card" id="share-card">
+    <view class="card-header">
+      <text class="card-title">社区摊贩预约订单</text>
+    </view>
+    
+    <view class="order-info">
+      <view class="info-item">
+        <text class="label">摊贩名称：</text>
+        <text class="value">{{order.vendorName}}</text>
+      </view>
+      <view class="info-item">
+        <text class="label">商品名称：</text>
+        <text class="value">{{order.productName}}</text>
+      </view>
+      <view class="info-item">
+        <text class="label">商品数量：</text>
+        <text class="value">{{order.quantity}}</text>
+      </view>
+      <view class="info-item">
+        <text class="label">备注信息：</text>
+        <text class="value">{{order.remarks || '无'}}</text>
+      </view>
+      <view class="info-item">
+        <text class="label">预约时间：</text>
+        <text class="value">{{order.createTime}}</text>
+      </view>
+      <view class="info-item">
+        <text class="label">摊贩电话：</text>
+        <text class="value">{{order.vendorPhone}}</text>
+      </view>
+    </view>
+    
+    <view class="location-info">
+      <text class="location-label">📍 摊贩位置：</text>
+      <text class="location-value">{{vendorLocation}}</text>
+    </view>
+    
+    <view class="qrcode-placeholder">
+      <text>二维码区域</text>
+    </view>
+    
+    <view class="card-footer">
+      <text>请使用微信扫描上方二维码进入小程序查看订单</text>
+    </view>
+  </view>
+  
+  <view class="action-buttons">
+    <button class="btn-share" bindtap="generateShareImage">生成分享图片</button>
+    <button class="btn-back" bindtap="goBack">返回</button>
+  </view>
+  
+  <!-- 隐藏的canvas用于生成图片 -->
+  <canvas style="width: 750rpx; height: 1334rpx;" canvas-id="shareCanvas" id="shareCanvas"></canvas>
+</view>
