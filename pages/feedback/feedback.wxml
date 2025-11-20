@@ -1,0 +1,36 @@
+<!-- pages/feedback/feedback.wxml -->
+<view class="container">
+  <view class="feedback-title">意见反馈</view>
+  <view class="feedback-desc">感谢您的反馈，我们会不断改进产品</view>
+  
+  <view class="form-group">
+    <text class="label">反馈类型</text>
+    <picker bindchange="onTypeChange" value="{{typeIndex}}" range="{{typeList}}">
+      <view class="picker">{{typeList[typeIndex]}}</view>
+    </picker>
+  </view>
+  
+  <view class="form-group">
+    <text class="label">反馈内容</text>
+    <textarea 
+      class="textarea" 
+      placeholder="请详细描述您的问题或建议" 
+      value="{{content}}"
+      bindinput="onContentInput"
+      maxlength="500"
+      fixed="true"
+    ></textarea>
+  </view>
+  
+  <view class="form-group">
+    <text class="label">联系方式（可选）</text>
+    <input 
+      class="input" 
+      placeholder="手机号或微信号" 
+      value="{{contact}}"
+      bindinput="onContactInput"
+    />
+  </view>
+  
+  <button class="btn-submit" bindtap="submitFeedback">提交反馈</button>
+</view>
